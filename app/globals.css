@@ -2,7 +2,10 @@
 
 :root {
   --background: #ffffff;
+
   --foreground: #171717;
+  --customTeal: #215d5d;
+  --brandAccent: #eaeb38;
 }
 
 @theme inline {
@@ -10,6 +13,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-gothic: var(--font-gothic-a1);
+  --color-customTeal: var(--customTeal);
+  --color-brandAccent: var(--brandAccent);
+  --font-montserrat: var(--font-montserrat);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +27,64 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  overflow-x: hidden;
+  background-size: cover;
+  background-image: url("/VYRE_BG.png");
   font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+.overShadow {
+  box-shadow: 999px 999px 0 #215d5d;
+}
+
+.card {
+  position: relative;
+  border-radius: 24px;
+  filter: drop-shadow(0px 8px 32px rgba(0, 0, 0, 0.35));
+
+  background-color: rgba(0, 0, 0, 0.15);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.4),
+      rgba(255, 255, 255, 0.1)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 0;
+  }
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+.glass-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.1)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 0;
+  pointer-events: none;
 }
